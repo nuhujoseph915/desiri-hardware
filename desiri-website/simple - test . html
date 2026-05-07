@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Test</title>
+</head>
+<body>
+    <h1 style="color:green;">IMAGE TEST</h1>
+    <img src="images/logo.png" style="width:200px; border:3px solid green;">
+    <p>If you see your logo with a GREEN border, it works!</p>
+    <p>If you see a broken icon, follow the steps below.</p>
+</body>
+</html>

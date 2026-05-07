@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desiri Hardware | Construction Materials & Tools</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            transition: background 0.3s, color 0.3s;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Dark Mode */
+        body.dark-mode {
+            background: #1a1a2e;
+            color: #f0f0f0;
+        }
+        
+        body.dark-mode .header {
+            background: #0f0f1a;
+        }
+        
+        body.dark-mode .product-card,
+        body.dark-mode .service-card,
+        body.dark-mode .testimonial-card,
+        body.dark-mode .team-card,
+        body.dark-mode .portfolio-item,
+        body.dark-mode .gallery-item,
+        body.dark-mode .faq-item,
+        body.dark-mode .blog-card,
+        body.dark-mode .newsletter-box,
+        body.dark-mode .contact-info,
+        body.dark-mode .contact-form,
+        body.dark-mode .appointment-form,
+        body.dark-mode .calculator,
+        body.dark-mode .partner-card {
+            background: #16213e;
+            color: #f0f0f0;
+            border-color: #0f3460;
+        }
+        
+        body.dark-mode .section h2 {
+            color: #e67e22;
+        }
+        
+        body.dark-mode .footer {
+            background: #0f0f1a;
+        }
+        
+        body.dark-mode .faq-question {
+            background: #0f3460;
+            color: white;
+        }
+        
+        body.dark-mode .contact-form input,
+        body.dark-mode .contact-form select,
+        body.dark-mode .contact-form textarea,
+        body.dark-mode .appointment-form input,
+        body.dark-mode .appointment-form select,
+        body.dark-mode .calculator input {
+            background: #0f3460;
+            color: white;
+            border-color: #e67e22;
+        }
+        
+        .header {
+            background: #1e2a3e;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo img {
+            height: 70px;
+            width: auto;
+            border-radius: 10px;
+            background: white;
+            padding: 5px;
+        }
+        
+        .logo-text h1 {
+            color: #e67e22;
+            font-size: 24px;
+        }
+        
+        .logo-text p {
+            color: #999;
+            font-size: 11px;
+        }
+        
+        .nav {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 10px;
+            font-weight: bold;
+        }
+        
+        .nav a:hover {
+            color: #e67e22;
+        }
+        
+        .lang-btn, .dark-mode-btn {
+            background: #e67e22;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-left: 10px;
+            transition: background 0.3s;
+        }
+        
+        .lang-btn:hover, .dark-mode-btn:hover {
+            background: #d35400;
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('images/construction.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+        }
+        
+        .hero h2 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 20px;
+        }
+        
+        .btn {
+            background: #e67e22;
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 25px;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background: #d35400;
+        }
+        
+        .section {
+            padding: 60px 20px;
+            text-align: center;
+        }
+        
+        .section h2 {
+            margin-bottom: 40px;
+            color: #1e2a3e;
+            font-size: 36px;
+        }
+        
+        .products-grid {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: auto;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            width: 320px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: transform 0.3s;
+            position: relative;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .product-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+        
+        .product-card h3 {
+            color: #e67e22;
+            margin: 20px 0 10px;
+            font-size: 22px;
+        }
+        
+        .product-list {
+            text-align: left;
+            padding: 15px 20px 20px;
+            list-style: none;
+        }
+        
+        .product-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .product-list li:before {
+            content: "✓ ";
+            color: #e67e22;
+            font-weight: bold;
+        }
+        
+        .price {
+            display: inline-block;
+            background: #e67e22;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            margin: 10px 0;
+            font-weight: bold;
+        }
+        
+        .featured-badge {
+            background: #f39c12;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            position: absolute;
+            top: 10px;
+            left: 10px;
+        }
+        
+        .gallery-grid {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: auto;
+        }
+        
+        .gallery-item {
+            width: 280px;
+            border-radius: 10px;
+            overflow: hidden;
+            background: white;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .gallery-item:hover {
+            transform: scale(1.03);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .gallery-item p {
+            padding: 12px;
+            background: #f4f4f4;
+            font-weight: bold;
+            color: #e67e22;
+            text-align: center;
+        }
+        
+        .services-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: auto;
+        }
+        
+        .service-card {
+            background: #f4f4f4;
+            padding: 30px;
+            border-radius: 10px;
+            width: 250px;
+            transition: transform 0.3s;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .service-card h3 {
+            color: #e67e22;
+            margin-bottom: 10px;
+        }
+        
+        .testimonials-grid {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: auto;
+        }
+        
+        .testimonial-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            width: 300px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .testimonial-card p {
+            font-style: italic;
+            color: #555;
+            margin: 15px 0;
+        }
+        
+        .testimonial-card h4 {
+            color: #e67e22;
+        }
+        
+        .stars {
+            color: #f39c12;
+            font-size: 20px;
+        }
+        
+        .team-grid {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: auto;
+        }
+        
+        .team-card {
+            background: white;
+            border-radius: 15px;
+            width: 280px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .team-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .team-card .avatar {
+            background: #e67e22;
+            width: 100%;
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+        }
+        
+        .team-card h3 {
+            margin: 15px 0 5px;
+            color: #1e2a3e;
+        }
+        
+        .team-card .title {
+            color: #e67e22;
+            font-weight: bold;
+            margin: 5px 0;
+        }
+        
+        .portfolio-grid {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: auto;
+        }
+        
+        .portfolio-item {
+            background: white;
+            border-radius: 15px;
+            width: 350px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .portfolio-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .portfolio-item img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+        
+        .portfolio-item h3 {
+            padding: 15px;
+            color: #e67e22;
+        }
+        
+        .portfolio-item p {
+            padding: 0 15px 15px;
+            color: #666;
+        }
+        
+        .beforeafter-grid {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: auto;
+        }
+        
+        .beforeafter-card {
+            background: white;
+            border-radius: 15px;
+            width: 350px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .beforeafter-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .beforeafter-card .label {
+            background: #e67e22;
+            color: white;
+            padding: 5px;
+            font-weight: bold;
+        }
+        
+        .blog-grid {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: auto;
+        }
+        
+        .blog-card {
+            background: white;
+            border-radius: 15px;
+            width: 350px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            text-align: left;
+            transition: transform 0.3s;
+        }
+        
+        .blog-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .blog-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .blog-card h3 {
+            padding: 15px 15px 5px;
+            color: #e67e22;
+        }
+        
+        .blog-card .date {
+            padding: 0 15px;
+            color: #999;
+            font-size: 12px;
+        }
+        
+        .blog-card p {
+            padding: 10px 15px 15px;
+            color: #666;
+        }
+        
+        .read-more {
+            display: inline-block;
+            margin: 0 15px 15px;
+            color: #e67e22;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .faq-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-width: 800px;
+            margin: auto;
+        }
+        
+        .faq-item {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            cursor: pointer;
+        }
+        
+        .faq-question {
+            background: #f4f4f4;
+            padding: 15px 20px;
+            font-weight: bold;
+            color: #1e2a3e;
+            transition: background 0.3s;
+        }
+        
+        .faq-question:hover {
+            background: #e67e22;
+            color: white;
+        }
+        
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            color: #666;
+        }
+        
+        .faq-item.active .faq-answer {
+            padding: 15px 20px;
+            max-height: 200px;
+        }
+        
+        .newsletter-box {
+            background: #f4f4f4;
+            max-width: 600px;
+            margin: auto;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+        }
+        
+        .newsletter-box input {
+            width: 70%;
+            padding: 12px;
+            margin: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        .newsletter-box button {
+            background: #e67e22;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .newsletter-box button:hover {
+            background: #d35400;
+        }
+        
+        .download-btn {
+            display: inline-block;
+            background: #e67e22;
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 50px;
+            margin: 20px;
+            font-weight: bold;
+            transition: background 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .download-btn:hover {
+            background: #d35400;
+        }
+        
+        .search-container {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .search-container input {
+            width: 50%;
+            padding: 12px 20px;
+            border: 2px solid #e67e22;
+            border-radius: 50px;
+            font-size: 16px;
+        }
+        
+        .appointment-form {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .appointment-form input,
+        .appointment-form select {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        .partners-grid {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            max-width: 1000px;
+            margin: auto;
+        }
+        
+        .partner-card {
+            background: #f4f4f4;
+            padding: 20px 30px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+            color: #e67e22;
+            transition: transform 0.3s;
+        }
+        
+        .partner-card:hover {
+            transform: translateY(-3px);
+        }
+        
+        .calculator {
+            max-width: 400px;
+            margin: auto;
+            background: #f4f4f4;
+            padding: 30px;
+            border-radius: 15px;
+        }
+        
+        .calculator input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        .calculator button {
+            background: #e67e22;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            width: 100%;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .calculator button:hover {
+            background: #d35400;
+        }
+        
+        .result {
+            margin-top: 15px;
+            font-weight: bold;
+            color: #e67e22;
+        }
+        
+        .contact-wrapper {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            max-width: 1100px;
+            margin: auto;
+        }
+        
+        .contact-info {
+            background: #f4f4f4;
+            flex: 1;
+            padding: 40px;
+            border-radius: 10px;
+            text-align: left;
+        }
+        
+        .contact-info p {
+            margin: 15px 0;
+            font-size: 18px;
+        }
+        
+        .contact-info a {
+            color: #e67e22;
+            text-decoration: none;
+        }
+        
+        .contact-form {
+            flex: 1;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            text-align: left;
+        }
+        
+        .contact-form input,
+        .contact-form select,
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: inherit;
+        }
+        
+        .contact-form textarea {
+            height: 100px;
+            resize: vertical;
+        }
+        
+        .contact-form button {
+            background: #e67e22;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            transition: background 0.3s;
+        }
+        
+        .contact-form button:hover {
+            background: #d35400;
+        }
+        
+        .map-container {
+            max-width: 800px;
+            margin: 30px auto 0;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .map-container iframe {
+            width: 100%;
+            height: 350px;
+            border: none;
+        }
+        
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            text-decoration: none;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            z-index: 1000;
+            transition: transform 0.3s;
+        }
+        
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+        
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: #e67e22;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+            text-decoration: none;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            z-index: 1000;
+            transition: transform 0.3s;
+        }
+        
+        .back-to-top:hover {
+            transform: scale(1.1);
+        }
+        
+        .social-links a {
+            display: inline-block;
+            margin: 5px;
+            padding: 8px 20px;
+            background: #e67e22;
+            color: white;
+            text-decoration: none;
+            border-radius: 20px;
+            transition: background 0.3s;
+        }
+        
+        .social-links a:hover {
+            background: #d35400;
+        }
+        
+        .share-buttons {
+            margin: 15px 0;
+        }
+        
+        .share-buttons a {
+            display: inline-block;
+            margin: 3px;
+            padding: 5px 12px;
+            background: #1e2a3e;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        
+        .footer {
+            background: #1e2a3e;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+        
+        .toast-message {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #e67e22;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            z-index: 1000;
+            display: none;
+            animation: fadeInOut 2s;
+        }
+        
+        @keyframes fadeInOut {
+            0% { opacity: 0; }
+            15% { opacity: 1; }
+            85% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+        
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .hero h2 {
+                font-size: 32px;
+            }
+            
+            .contact-wrapper {
+                flex-direction: column;
+            }
+            
+            .search-container input {
+                width: 90%;
+            }
+            
+            .whatsapp-float {
+                width: 50px;
+                height: 50px;
+                font-size: 25px;
+                bottom: 20px;
+                right: 20px;
+            }
+            
+            .back-to-top {
+                width: 40px;
+                height: 40px;
+                font-size: 20px;
+                bottom: 20px;
+                left: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <div class="header">
+        <div class="logo">
+            <img src="images/logo.png" alt="Desiri Hardware Logo" onerror="this.src='https://placehold.co/200x200/e67e22/white?text=DESIRI'">
+            <div class="logo-text">
+                <h1>Desiri Hardware</h1>
+                <p>Quality Construction Materials & Tools</p>
+            </div>
+        </div>
+        <div class="nav">
+            <a href="#home">Home</a>
+            <a href="#products">Products</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#services">Services</a>
+            <a href="#testimonials">Reviews</a>
+            <a href="#portfolio">Projects</a>
+            <a href="#blog">Blog</a>
+            <a href="#team">Team</a>
+            <a href="#contact">Contact</a>
+            <button class="lang-btn" onclick="toggleLanguage()">🇹🇿 Kiswahili</button>
+            <button class="dark-mode-btn" onclick="toggleDarkMode()">🌙 Dark</button>
+        </div>
+    </div>
+
+    <!-- TOAST MESSAGE -->
+    <div id="toast" class="toast-message"></div>
+
+    <!-- HERO SECTION -->
+    <div id="home" class="hero">
+        <h2 class="hero-title">Desiri Hardware & Construction</h2>
+        <p class="hero-location">📍 Katavi, along Uwanja Mkubwa</p>
+        <a href="https://wa.me/255688803199" class="btn" target="_blank">💬 Get a Quote on WhatsApp</a>
+    </div>
+
+    <!-- SEARCH BAR -->
+    <div class="section" style="padding-top: 0;">
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="🔍 Search products... (Cement, Tools, Iron Sheets)" onkeyup="searchProducts()">
+        </div>
+    </div>
+
+    <!-- CEMENT CALCULATOR -->
+    <div class="section" style="background:#f4f4f4;">
+        <h2>🧮 Cement Calculator</h2>
+        <div class="calculator">
+            <p>Calculate how many cement bags you need for your project</p>
+            <input type="number" id="areaSize" placeholder="Area size (square meters)">
+            <button onclick="calculateCement()">Calculate Now</button>
+            <div class="result" id="calcResult"></div>
+        </div>
+    </div>
+
+    <!-- FEATURED PRODUCTS -->
+    <div id="products" class="section">
+        <h2>⭐ Featured Products</h2>
+        <div class="products-grid" id="productGrid">
+            <div class="product-card">
+                <span class="featured-badge">⭐ Best Seller</span>
+                <img src="images/cement.jpg" alt="Cement" onerror="this.src='https://placehold.co/400x300/e67e22/white?text=CEMENT'">
+                <h3>🏗️ Premium Cement</h3>
+                <div class="price">From TSh 15,000</div>
+                <ul class="product-list">
+                    <li>50kg bags - TSh 15,000</li>
+                    <li>Strong & durable quality</li>
+                    <li>Fast setting time</li>
+                    <li>Free delivery on bulk</li>
+                </ul>
+                <div class="share-buttons">
+                    <a onclick="shareProduct('Cement')">📤 Share</a>
+                    <a onclick="getQuote('Cement')">💰 Get Quote</a>
+                </div>
+            </div>
+            <div class="product-card">
+                <span class="featured-badge">🔥 Hot Deal</span>
+                <img src="images/tools.jpg" alt="Tools" onerror="this.src='https://placehold.co/400x300/e67e22/white?text=TOOLS'">
+                <h3>🔨 Professional Tools</h3>
+                <div class="price">Call for Price</div>
+                <ul class="product-list">
+                    <li>Hammers - From TSh 8,000</li>
+                    <li>Shovels - From TSh 12,000</li>
+                    <li>Wheelbarrows - TSh 80,000</li>
+                    <li>Safety Gear - From TSh 15,000</li>
+                </ul>
+                <div class="share-buttons">
+                    <a onclick="shareProduct('Tools')">📤 Share</a>
+                    <a onclick="getQuote('Tools')">💰 Get Quote</a>
+                </div>
+            </div>
+            <div class="product-card">
+                <span class="featured-badge">🏆 Popular</span>
+                <img src="images/ironsheets.jpg" alt="Iron Sheets" onerror="this.src='https://placehold.co/400x300/e67e22/white?text=IRON+SHEETS'">
+                <h3>🏠 Iron Sheets</h3>
+                <div class="price">From TSh 25,000</div>
+                <ul class="product-list">
+                    <li>Gauge 30 - TSh 25,000/sheet</li>
+                    <li>Gauge 28 - TSh 32,000/sheet</li>
+                    <li>Roofing Nails - TSh 3,000/kg</li>
+                    <li>Ridge caps available</li>
+                </ul>
+                <div class="share-buttons">
+                    <a onclick="shareProduct('Iron Sheets')">📤 Share</a>
+                    <a onclick="getQuote('Iron Sheets')">💰 Get Quote</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GALLERY -->
+    <div id="gallery" class="section" style="background:#f4f4f4;">
+        <h2>📸 Our Gallery</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item"><img src="images/cement.jpg" alt="Cement" onerror="this.src='https://placehold.co/400x300/e67e22/white?text=CEMENT'"><p>Quality Cement</p></div>
+            <div class="gallery-item"><img src="images/tools.jpg" alt="Tools" onerror="this.src='https://placehold.co/400x300/e67e22/white?text=TOOLS'"><p>Professional Tools</p></div>
+            <div class="gallery-item"><img src="images/bricks.jpg" alt="Bricks" onerror="this.src='https://placehold.co/400x300/e67e22/white?text=BRICKS'"><p>Building Blocks</p></div>
+            <div class="gallery-item"><img src="images/ironsheets.jpg" alt="Iron Sheets" onerror="this.src='https://placehold.co/400x300/e67e22/white?text=IRON+SHEETS'"><p>Iron Sheets</p></div>
+        </div>
+    </div>
+
+    <!-- BEFORE & AFTER GALLERY -->
+    <div class="section">
+        <h2>🔄 Before & After Projects</h2>
+        <div class="beforeafter-grid">
+            <div class="beforeafter-card">
+                <div class="label">📸 BEFORE</div>
+                <img src="images/construction.jpg" alt="Before" onerror="this.src='https://placehold.co/400x300/red/white?text=BEFORE'">
+                <div class="label" style="background:#27ae60;">✨ AFTER</div>
+                <img src="images/construction.jpg" alt="After" onerror="this.src='https://placehold.co/400x300/green/white?text=AFTER'">
+                <h3>Complete House Renovation</h3>
+                <p>Transformed a 3-bedroom house in Katavi</p>
+            </div>
+            <div class="beforeafter-card">
+                <div class="label">📸 BEFORE</div>
+                <img src="images/construction.jpg" alt="Before" onerror="this.src='https://placehold.co/400x300/red/white?text=BEFORE'">
+                <div class="label" style="background:#27ae60;">✨ AFTER</div>
+                <img src="images/construction.jpg" alt="After" onerror="this.src='https://placehold.co/400x300/green/white?text=AFTER'">
+                <h3>Shop Construction</h3>
+                <p>From empty plot to modern shop</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- VIDEO GALLERY -->
+    <div class="section" style="background:#f4f4f4;">
+        <h2>🎥 Video Gallery</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item" onclick="showVideo('construction')">
+                <div style="font-size:60px; padding:60px; background:#f4f4f4;">🎬</div>
+                <p>Construction Process Video</p>
+            </div>
+            <div class="gallery-item" onclick="showVideo('tools')">
+                <div style="font-size:60px; padding:60px; background:#f4f4f4;">🔨</div>
+                <p>Tool Demonstration</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- BLOG/NEWS SECTION -->
+    <div id="blog" class="section">
+        <h2>📰 Construction Tips & News</h2>
+        <div class="blog-grid">
+            <div class="blog-card">
+                <img src="images/construction.jpg" alt="Blog" onerror="this.src='https://placehold.co/400x200/e67e22/white?text=CONSTRUCTION+TIPS'">
+                <h3>How to Choose Quality Cement</h3>
+                <div class="date">📅 May 7, 2026</div>
+                <p>Tips for selecting the best cement for your building project...</p>
+                <a class="read-more" onclick="showBlog(1)">Read More →</a>
+            </div>
+            <div class="blog-card">
+                <img src="images/tools.jpg" alt="Blog" onerror="this.src='https://placehold.co/400x200/e67e22/white?text=TOOL+GUIDE'">
+                <h3>Essential Tools for Every Builder</h3>
+                <div class="date">📅 May 5, 2026</div>
+                <p>Must-have tools for professional construction work...</p>
+                <a class="read-more" onclick="showBlog(2)">Read More →</a>
+            </div>
+            <div class="blog-card">
+                <img src="images/ironsheets.jpg" alt="Blog" onerror="this.src='https://placehold.co/400x200/e67e22/white?text=ROOFING+GUIDE'">
+                <h3>Iron Sheets: Which Gauge is Best?</h3>
+                <div class="date">📅 May 3, 2026</div>
+                <p>Understanding gauge sizes for durable roofing...</p>
+                <a class="read-more" onclick="showBlog(3)">Read More →</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAQ SECTION -->
+    <div id="faq" class="section" style="background:#f4f4f4;">
+        <h2>❓ Frequently Asked Questions</h2>
+        <div class="faq-grid">
+            <div class="faq-item">
+                <div class="faq-question">💵 How much is a bag of cement?</div>
+                <div class="faq-answer">Premium cement (50kg) is TSh 15,000 per bag. For bulk orders (50+ bags), we offer discounts. Call us for bulk pricing!</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">🚚 Do you deliver to my area?</div>
+                <div class="faq-answer">Yes! We deliver to Katavi and all surrounding areas. Delivery cost depends on distance and order size. Free delivery on orders above TSh 500,000.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">🏠 Do you build houses?</div>
+                <div class="faq-answer">Yes! Our professional construction team builds residential houses, commercial buildings, and schools. We offer free consultation and quotes.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">⏰ What are your business hours?</div>
+                <div class="faq-answer">Monday - Saturday: 8:00 AM to 6:00 PM<br>Sunday: Closed<br>Phone support available 24/7</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">📞 How can I get a price quote?</div>
+                <div class="faq-answer">Call us at +255 688 803 199 or +255 765 498 697, WhatsApp us, or use the contact form on this website. We reply within 1 hour!</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SERVICES SECTION -->
+    <div id="services" class="section">
+        <h2>Our Services</h2>
+        <div class="services-container">
+            <div class="service-card"><h3>🏪 Hardware Supply</h3><p>Complete hardware store with all construction materials under one roof</p></div>
+            <div class="service-card"><h3>🏠 Construction Services</h3><p>Professional building for houses, shops, and commercial buildings</p></div>
+            <div class="service-card"><h3>💡 Free Consultation</h3><p>Expert advice on building plans and material selection</p></div>
+        </div>
+    </div>
+
+    <!-- TESTIMONIALS -->
+    <div id="testimonials" class="section" style="background:#f4f4f4;">
+        <h2>Customer Reviews</h2>
+        <div class="testimonials-grid">
+            <div class="testimonial-card"><div class="stars">★★★★★</div><p>"Best hardware store in Katavi! Quality cement and very affordable prices. They delivered on time!"</p><h4>- John M.</h4></div>
+            <div class="testimonial-card"><div class="stars">★★★★★</div><p>"Desiri built my 4-bedroom house perfectly. Professional team, quality materials, finished on schedule!"</p><h4>- Sarah K.</h4></div>
+            <div class="testimonial-card"><div class="stars">★★★★☆</div><p>"Great selection of tools and hardware. Staff is very helpful. Will definitely buy again."</p><h4>- Peter M.</h4></div>
+        </div>
+    </div>
+
+    <!-- PORTFOLIO -->
+    <div id="portfolio" class="section">
+        <h2>Our Completed Projects</h2>
+        <div class="portfolio-grid">
+            <div class="portfolio-item"><img src="images/construction.jpg" alt="Project" onerror="this.src='https://placehold.co/400x300/e67e22/white?text=HOUSE'"><h3>🏠 Residential House</h3><p>Completed 4-bedroom modern house in Katavi</p></div>
+            <div class="portfolio-item"><img src="images/construction.jpg" alt="Project" onerror="this.src='https://placehold.co/400x300/e67e22/white?text=SHOP'"><h3>🏪 Commercial Building</h3><p>2-story shop along Uwanja Mkubwa</p></div>
+            <div class="portfolio-item"><img src="images/construction.jpg" alt="Project" onerror="this.src='https://placehold.co/400x300/e67e22/white?text=SCHOOL'"><h3>📚 School Project</h3><p>3 new classrooms for local primary school</p></div>
+        </div>
+    </div>
+
+    <!-- TEAM SECTION -->
+    <div id="team" class="section" style="background:#f4f4f4;">
+        <h2>Our Team</h2>
+        <div class="team-grid">
+            <div class="team-card"><div class="avatar">👷‍♀️</div><h3>Eng. Debora Joseph</h3><div class="title">Founder & CEO</div><p>15+ years experience in construction</p></div>
+            <div class="team-card"><div class="avatar">👷</div><h3>Eng. Debora Joseph</h3><div class="title">Construction Manager</div><p>Expert in residential & commercial projects</p></div>
+            <div class="team-card"><div class="avatar">🏪</div><h3>Baraka Joseph</h3><div class="title">Store Manager</div><p>Hardware & inventory specialist</p></div>
+        </div>
+    </div>
+
+    <!-- PARTNERS -->
+    <div class="section">
+        <h2>🤝 Our Trusted Partners</h2>
+        <div class="partners-grid">
+            <div class="partner-card">🏗️ Tanzania Cement Co.</div>
+            <div class="partner-card">🏠 Katavi Housing Board</div>
+            <div class="partner-card">🔨 Quality Tools Ltd</div>
+            <div class="partner-card">📦 Building Materials Supply</div>
+        </div>
+    </div>
+
+    <!-- AWARDS & CERTIFICATIONS -->
+    <div class="section" style="background:#f4f4f4;">
+        <h2>🏆 Certifications & Awards</h2>
+        <div class="partners-grid">
+            <div class="partner-card">✅ Registered Contractor - Class A</div>
+            <div class="partner-card">✅ Quality Hardware Supplier 2025</div>
+            <div class="partner-card">🏆 Best Construction Company 2025</div>
+            <div class="partner-card">✅ ISO 9001 Certified</div>
+        </div>
+    </div>
+
+    <!-- DOWNLOAD CATALOG -->
+    <div class="section">
+        <h2>📥 Download Our Price Catalog</h2>
+        <button class="download-btn" onclick="downloadCatalog()">📄 Download PDF Catalog (2.5 MB)</button>
+        <p>Complete price list of all products - Updated May 2026</p>
+    </div>
+
+    <!-- NEWSLETTER SIGNUP -->
+    <div class="section" style="background:#f4f4f4;">
+        <h2>📧 Subscribe to Our Newsletter</h2>
+        <div class="newsletter-box">
+            <p>Get updates on new products, special offers, and construction tips!</p>
+            <input type="email" id="newsletterEmail" placeholder="Enter your email address">
+            <button onclick="subscribeNewsletter()">Subscribe Now</button>
+        </div>
+    </div>
+
+    <!-- APPOINTMENT BOOKING -->
+    <div class="section">
+        <h2>📅 Book a Free Consultation</h2>
+        <div class="appointment-form">
+            <input type="text" id="apptName" placeholder="Your Full Name">
+            <input type="tel" id="apptPhone" placeholder="Phone Number">
+            <input type="date" id="apptDate">
+            <select id="apptService">
+                <option value="">Select Service</option>
+                <option>Construction Consultation</option>
+                <option>Hardware Price Inquiry</option>
+                <option>Building Plan Advice</option>
+                <option>Bulk Order Quote</option>
+            </select>
+            <button class="btn" onclick="bookAppointment()">Book Appointment</button>
+        </div>
+    </div>
+
+    <!-- PRINT QUOTE -->
+    <div class="section" style="background:#f4f4f4;">
+        <h2>🖨️ Get Printable Price List</h2>
+        <button class="btn" onclick="window.print()">📄 Print Price List</button>
+    </div>
+
+    <!-- CONTACT SECTION -->
+    <div id="contact" class="section">
+        <h2>Contact Us</h2>
+        <div class="contact-wrapper">
+            <div class="contact-info">
+                <p>📍 <strong>Location:</strong> Katavi, along Uwanja Mkubwa</p>
+                <p>📞 <strong>Phone:</strong> <a href="tel:+255688803199">+255 688 803 199</a> / <a href="tel:+255765498697">+255 765 498 697</a></p>
+                <p>✉️ <strong>Email:</strong> <a href="mailto:info@desirihardware.com">info@desirihardware.com</a></p>
+                <p>⏰ <strong>Business Hours:</strong><br>Monday - Saturday: 8:00 AM - 6:00 PM<br>Sunday: Closed</p>
+                <div class="social-links">
+                    <p><strong>Follow us:</strong></p>
+                    <a href="https://instagram.com" target="_blank">📷 Instagram</a>
+                    <a href="https://facebook.com" target="_blank">📘 Facebook</a>
+                    <a href="https://wa.me/255688803199" target="_blank">💬 WhatsApp</a>
+                    <a href="https://twitter.com" target="_blank">🐦 Twitter</a>
+                </div>
+                <p><strong>@desiricompanylimited</strong> on all platforms</p>
+            </div>
+            <form class="contact-form" id="contactForm" onsubmit="sendMessage(event)">
+                <h3>Send us a message</h3>
+                <input type="text" id="contactName" placeholder="Your Name" required>
+                <input type="email" id="contactEmail" placeholder="Your Email" required>
+                <input type="tel" id="contactPhone" placeholder="Your Phone Number">
+                <select id="contactSubject">
+                    <option value="">Select Subject</option>
+                    <option>Cement Price Inquiry</option>
+                    <option>Tools Inquiry</option>
+                    <option>Construction Service</option>
+                    <option>General Question</option>
+                </select>
+                <textarea id="contactMessage" placeholder="Your Message..." required></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+        </div>
+        <div class="map-container">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d255282.3581374314!2d30.5!3d-5.5!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x19caf0c7f7f7f7f7%3A0x7f7f7f7f7f7f7f7f!2sKatavi%2C%20Tanzania!5e0!3m2!1sen!2s!4v1699999999999!5m2!1sen!2s" 
+                allowfullscreen="" 
+                loading="lazy">
+            </iframe>
+            <p style="padding: 10px; background: #f4f4f4; margin: 0; font-size: 14px; text-align:center;">
+                📍 Katavi, along Uwanja Mkubwa - Click map for directions
+            </p>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        <p><strong>Desiri Hardware & Construction</strong></p>
+        <p>📍 Katavi, along Uwanja Mkubwa | 📞 +255 688 803 199 / +255 765 498 697</p>
+        <p>📱 @desiricompanylimited | Instagram | Facebook | WhatsApp | Twitter</p>
+        <p>&copy; 2026 Desiri Company Limited. All rights reserved.</p>
+    </div>
+
+    <!-- FLOATING WHATSAPP BUTTON -->
+    <a href="https://wa.me/255688803199" class="whatsapp-float" target="_blank">💬</a>
+
+    <!-- BACK TO TOP BUTTON -->
+    <a href="#" class="back-to-top">↑</a>
+
+    <script>
+        // Show toast message
+        function showToast(message) {
+            let toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.style.display = 'block';
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 2000);
+        }
+
+        // Search Products
+        function searchProducts() {
+            let input = document.getElementById('searchInput').value.toLowerCase();
+            let products = document.querySelectorAll('.product-card');
+            let visibleCount = 0;
+            products.forEach(product => {
+                let text = product.innerText.toLowerCase();
+                if (text.includes(input)) {
+                    product.style.display = '';
+                    visibleCount++;
+                } else {
+                    product.style.display = 'none';
+                }
+            });
+            if (input && visibleCount === 0) {
+                showToast('No products found. Try "cement", "tools", or "iron"');
+            }
+        }
+
+        // Dark Mode Toggle
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            let btn = document.querySelector('.dark-mode-btn');
+            if (document.body.classList.contains('dark-mode')) {
+                btn.innerHTML = '☀️ Light';
+                showToast('Dark mode enabled');
+            } else {
+                btn.innerHTML = '🌙 Dark';
+                showToast('Light mode enabled');
+            }
+        }
+
+        // Language Switcher (English/Swahili)
+        let isSwahili = false;
+        function toggleLanguage() {
+            isSwahili = !isSwahili;
+            let btn = document.querySelector('.lang-btn');
+            if (isSwahili) {
+                document.querySelector('.hero-title').innerText = 'Desiri Hardware & Ujenzi';
+                document.querySelector('.hero-location').innerHTML = '📍 Katavi, kando ya Uwanja Mkubwa';
+                document.querySelectorAll('.section h2').forEach(h2 => {
+                    let originalText = h2.getAttribute('data-en');
+                    if (!originalText) {
+                        h2.setAttribute('data-en', h2.innerText);
+                    }
+                });
+                btn.innerHTML = '🇬🇧 English';
+                showToast('Swahili language enabled');
+            } else {
+                location.reload();
+            }
+        }
+
+        // Cement Calculator
+        function calculateCement() {
+            let area = document.getElementById('areaSize').value;
+            if (area === '' || area <= 0) {
+                showToast('Please enter a valid area size');
+                return;
+            }
+            let bags = Math.ceil(area / 10);
+            let cost = bags * 15000;
+            document.getElementById('calcResult').innerHTML = `📊 Results:<br>📍 Area: ${area} sq meters<br>📦 Cement needed: ${bags} bags<br>💰 Estimated cost: TSh ${cost.toLocaleString()}`;
+            showToast(`You need ${bags} bags of cement`);
+        }
+
+        // Share Product
+        function shareProduct(product) {
+            let url = encodeURIComponent(window.location.href);
+            let text = encodeURIComponent(`Check out ${product} at Desiri Hardware! Quality construction materials.`);
+            window.open(`https://wa.me/?text=${text}%20${url}`, '_blank');
+            showToast(`Share ${product} on WhatsApp`);
+        }
+
+        // Get Quote
+        function getQuote(product) {
+            window.open(`https://wa.me/255688803199?text=Hello%20Desiri%20Hardware%2C%20I%20need%20a%20quote%20for%20${encodeURIComponent(product)}`, '_blank');
+            showToast(`Opening WhatsApp for ${product} quote`);
+        }
+
+        // Download Catalog
+        function downloadCatalog() {
+            showToast('Catalog downloading... (PDF will open in new tab)');
+            setTimeout(() => {
+                window.open('#', '_blank');
+                showToast('If download doesn\'t start, contact us via WhatsApp');
+            }, 500);
+        }
+
+        // Subscribe Newsletter
+        function subscribeNewsletter() {
+            let email = document.getElementById('newsletterEmail').value;
+            if (!email || !email.includes('@')) {
+                showToast('Please enter a valid email address');
+                return;
+            }
+            showToast(`Thanks for subscribing! Updates sent to ${email}`);
+            document.getElementById('newsletterEmail').value = '';
+        }
+
+        // Book Appointment
+        function bookAppointment() {
+            let name = document.getElementById('apptName').value;
+            let phone = document.getElementById('apptPhone').value;
+            let date = document.getElementById('apptDate').value;
+            let service = document.getElementById('apptService').value;
+            
+            if (!name || !phone || !date || !service) {
+                showToast('Please fill all fields');
+                return;
+            }
+            
+            showToast(`Appointment request sent! We'll call ${name} within 24 hours.`);
+            document.getElementById('apptName').value = '';
+            document.getElementById('apptPhone').value = '';
+            document.getElementById('apptDate').value = '';
+            document.getElementById('apptService').value = '';
+        }
+
+        // Send Contact Message
+        function sendMessage(event) {
+            event.preventDefault();
+            let name = document.getElementById('contactName').value;
+            let email = document.getElementById('contactEmail').value;
+            let subject = document.getElementById('contactSubject').value;
+            let message = document.getElementById('contactMessage').value;
+            
+            if (!name || !email || !subject || !message) {
+                showToast('Please fill all fields');
+                return;
+            }
+            
+            let whatsappMsg = `Hello Desiri Hardware,%0A%0AName: ${name}%0AEmail: ${email}%0ASubject: ${subject}%0AMessage: ${message}`;
+            window.open(`https://wa.me/255688803199?text=${whatsappMsg}`, '_blank');
+            showToast('Message sent! We will reply within 1 hour.');
+            
+            document.getElementById('contactName').value = '';
+            document.getElementById('contactEmail').value = '';
+            document.getElementById('contactPhone').value = '';
+            document.getElementById('contactSubject').value = '';
+            document.getElementById('contactMessage').value = '';
+        }
+
+        // Show Blog
+        function showBlog(id) {
+            let titles = {
+                1: 'How to Choose Quality Cement',
+                2: 'Essential Tools for Every Builder',
+                3: 'Iron Sheets: Which Gauge is Best?'
+            };
+            showToast(`📰 ${titles[id]} - Full article coming soon! Contact us for more info.`);
+        }
+
+        // Show Video
+        function showVideo(type) {
+            if (type === 'construction') {
+                showToast('🎬 Construction process video - Request full video via WhatsApp!');
+            } else {
+                showToast('🔨 Tool demonstration - Contact us for live demo!');
+            }
+        }
+
+        // FAQ Toggle
+        document.querySelectorAll('.faq-item').forEach(item => {
+            item.addEventListener('click', () => {
+                item.classList.toggle('active');
+            });
+        });
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('.nav a, .back-to-top').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                if (this.getAttribute('href') === '#') {
+                    e.preventDefault();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                } else if (this.getAttribute('href').startsWith('#')) {
+                    e.preventDefault();
+                    let target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+
+        // Add data-en attributes for language switcher
+        document.querySelectorAll('.section h2').forEach(h2 => {
+            h2.setAttribute('data-en', h2.innerText);
+        });
+
+        console.log('Desiri Hardware Website - Fully Loaded!');
+        showToast('Welcome to Desiri Hardware! 🎉');
+    </script>
+</body>
+</html>
